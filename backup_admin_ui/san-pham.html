@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Sản Phẩm - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+
+<header>
+    <a th:href="@{/admin/san-pham}" class="logo">QUẢN LÝ SẢN PHẨM</a>
+    <div class="header-nav">
+        <a th:href="@{/admin/danh-muc}">Danh Mục</a> | 
+        <a th:href="@{/admin/don-hang}">Đơn Hàng</a> | 
+        <a th:href="@{/admin/tai-khoan}">Tài Khoản</a> | 
+        <a th:href="@{/admin/thong-ke}">Thống Kê</a> | 
+        <a th:href="@{/}" class="btn-admin">Trang Chủ</a>
+    </div>
+</header>
+
+<div class="container" style="max-width: 1200px;">
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 style="font-size: var(--font-xl); font-weight: 700;">DANH SÁCH SẢN PHẨM</h2>
+            <a th:href="@{/admin/san-pham/them}" class="btn btn-success">Thêm Sản Phẩm Mới</a>
+        </div>
+
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <table th:if="${danhSachSanPham != null && !danhSachSanPham.isEmpty()}">
+            <thead>
+                <tr>
+                    <th>Mã SP</th>
+                    <th>Hình Ảnh</th>
+                    <th>Tên Sản Phẩm</th>
+                    <th>Danh Mục</th>
+                    <th>Giá Bán</th>
+                    <th>Tồn Kho</th>
+                    <th>Thao Tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="sp : ${danhSachSanPham}">
+                    <td th:text="${sp.maSanPham}"></td>
+                    <td>
+                        <img class="img-thumb" th:src="${sp.hinhAnh != null && !sp.hinhAnh.isEmpty() ? sp.hinhAnh : 'https://via.placeholder.com/50'}" />
+                    </td>
+                    <td th:text="${sp.tenSanPham}" style="font-weight: 600;"></td>
+                    <td th:text="${sp.danhMuc?.tenDanhMuc ?: 'Chưa phân loại'}"></td>
+                    <td th:text="${#numbers.formatDecimal(sp.giaBan, 0, 'POINT', 0, 'POINT')} + ' VNĐ'" style="color: var(--danger); font-weight: 700;"></td>
+                    <td th:text="${sp.soLuongTon}"></td>
+                    <td>
+                        <a th:href="@{'/admin/san-pham/sua/' + ${sp.maSanPham}}" class="btn btn-warning" style="padding: 6px 12px; font-size: var(--font-sm);">Sửa</a>
+                        <form th:action="@{'/admin/san-pham/xoa/' + ${sp.maSanPham}}" method="post" style="display: inline-block;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?');">
+                            <button type="submit" class="btn btn-danger" style="padding: 6px 12px; font-size: var(--font-sm);">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

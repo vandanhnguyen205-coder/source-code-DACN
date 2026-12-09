@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tra Cứu Bảo Hành Điện Tử - Gia Dụng Việt</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/site-theme.css}">
+    <style>
+        body { background-color: #f8fafc; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .card-custom { border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/client-theme.css}" />
+</head>
+<body class="site-theme">
+
+    <header class="shop-topbar">
+        <a th:href="@{/}" class="shop-brand">Shop Gia Dụng</a>
+        
+        <nav class="shop-nav">
+            <a th:href="@{/}" class="shop-link">Trang chủ</a>
+            <a th:href="@{/order/warranty}" class="shop-link">Tra cứu bảo hành</a>
+            <a th:href="@{/gio-hang}" class="shop-link">Giỏ hàng</a>
+            <th:block th:if="${session.user != null}">
+                <a th:href="@{/don-hang}" class="shop-link">Đơn hàng</a>
+                <a th:href="@{/tai-khoan/ho-so}" class="shop-link">Hồ sơ</a>
+                <a th:if="${session.user.vaiTro != null and session.user.vaiTro.name() == 'ADMIN'}" th:href="@{/admin/thong-ke}" class="shop-btn-admin">Quản Trị</a>
+                <span class="shop-user-greeting" th:text="'Chào, ' + ${session.user.hoTen}"></span>
+                <a th:href="@{/dang-xuat}" class="shop-btn-logout">Đăng xuất</a>
+            </th:block>
+            <th:block th:if="${session.user == null}">
+                <a th:href="@{/dang-nhap}" class="shop-btn-login">Đăng nhập</a>
+                <a th:href="@{/dang-ky}" class="shop-btn-register">Đăng ký</a>
+            </th:block>
+        </nav>
+    </header>
+
+    <!-- Khung Tra Cứu Bảo Hành -->
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card card-custom border-0">
+                    <div class="card-header bg-primary text-white text-center py-3 rounded-top">
+                        <h4 class="mb-0 fw-bold">Tra Cứu Bảo Hành Điện Tử Gia Dụng</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form th:action="@{/order/warranty}" method="get">
+                            <div class="input-group mb-3">
+                                <input type="text" name="keyword" th:value="${param.keyword}" class="form-control form-control-lg fs-6" placeholder="Nhập Số điện thoại hoặc Mã Serial..." required>
+                                <button type="submit" class="btn btn-primary fw-bold px-4">Tra Cứu</button>
+                            </div>
+                        </form>
+
+                        <div th:if="${errorMsg != null}" class="alert alert-warning text-center mt-3" th:text="${errorMsg}"></div>
+
+                        <div th:if="${warranties != null and !warranties.isEmpty()}" class="mt-4">
+                            <h5 class="fw-bold text-primary mb-3">Kết Quả Tra Cứu:</h5>
+                            <div th:each="w : ${warranties}" class="card mb-3 border border-primary-subtle shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="fw-bold fs-6 text-primary" th:text="'Mã Sổ: ' + ${w.maSoBaoHanh}"></span>
+                                        <span class="badge" 
+                                              th:classappend="${w.trangThai == 'ACTIVE' ? 'bg-success' : 'bg-secondary'}" 
+                                              th:text="${w.trangThai == 'ACTIVE' ? 'Đang Bảo Hành' : 'Hết Hạn'}"></span>
+                                    </div>
+                                    <hr class="my-2">
+                                    <p class="mb-1"><strong>Mã Serial:</strong> <span th:text="${w.maSerial}"></span></p>
+                                    <p class="mb-1"><strong>Số Điện Thoại:</strong> <span th:text="${w.soDienThoaiKhachHang}"></span></p>
+                                    <p class="mb-1"><strong>Ngày Kích Hoạt:</strong> <span th:text="${#temporals.format(w.ngayKichHoat, 'dd/MM/yyyy')}"></span></p>
+                                    <p class="mb-0"><strong>Ngày Hết Hạn:</strong> <span th:text="${#temporals.format(w.ngayHetHan, 'dd/MM/yyyy')}"></span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <div class="container mb-5" style="max-width: 750px;" th:if="${successMsg != null or (warranties != null and !warranties.isEmpty())}">
+        <div th:if="${successMsg}" class="alert alert-success fw-semibold shadow-sm" th:text="${successMsg}"></div>
+
+        <div class="card shadow-sm mt-3" th:if="${warranties != null and !warranties.isEmpty()}">
+            <div class="card-header bg-warning text-dark fw-bold">
+                Gửi Yêu Cầu Hỗ Trợ Kỹ Thuật / Sửa Chữa Tận Nhà
+            </div>
+            <div class="card-body">
+                <form th:action="@{/order/warranty/gui-yeu-cau}" method="post">
+                    <input type="hidden" name="keyword" th:value="${param.keyword}" />
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Chọn thiết bị cần bảo hành:</label>
+                        <select name="maSoBaoHanh" class="form-select" required>
+                            <option th:each="sb : ${warranties}"
+                                    th:value="${sb.maSoBaoHanh}"
+                                    th:text="${sb.maSoBaoHanh + ' - ' + (sb.tenSanPham != null ? sb.tenSanPham : sb.maSanPham) + ' (' + (sb.trangThai == 'ACTIVE' ? 'Còn hạn bảo hành' : 'Hết hạn bảo hành') + ')'}">
+                            </option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Mô tả sự cố gặp phải:</label>
+                        <textarea name="moTaSuCo" class="form-control" rows="3" placeholder="VD: Máy giặt không xả nước, báo lỗi trên màn hình..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-warning fw-bold w-100">Gửi Yêu Cầu Bảo Hành Tận Nhà</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mt-4" th:if="${ticketList != null and !ticketList.isEmpty()}">
+            <div class="card-header bg-dark text-white fw-bold">
+                Lịch Sử Yêu Cầu Hỗ Trợ Kỹ Thuật Đã Gửi
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-striped mb-0 align-middle">
+                    <thead>
+                        <tr>
+                            <th>Mã Phiếu</th>
+                            <th>Thiết Bị</th>
+                            <th>Mô Tả Sự Cố</th>
+                            <th>Ngày Gửi</th>
+                            <th>Tiến Độ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="t : ${ticketList}">
+                            <td class="fw-bold text-primary" th:text="${t.maYeuCau}"></td>
+                            <td th:text="${t.soBaoHanh.tenSanPham}"></td>
+                            <td th:text="${t.moTaSuCo}"></td>
+                            <td th:text="${#temporals.format(t.ngayTao, 'dd/MM/yyyy HH:mm')}"></td>
+                            <td>
+                                <span th:if="${t.trangThai == 'PENDING'}" class="badge bg-warning text-dark">Chờ tiếp nhận</span>
+                                <span th:if="${t.trangThai == 'IN_PROGRESS'}" class="badge bg-info text-dark">Đang sửa chữa</span>
+                                <span th:if="${t.trangThai == 'RESOLVED'}" class="badge bg-primary">Đã sửa xong</span>
+                                <span th:if="${t.trangThai == 'CLOSED'}" class="badge bg-success">Đã đóng</span>
+                                <span th:if="${t.trangThai == 'REJECTED'}" class="badge bg-danger">Từ chối</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

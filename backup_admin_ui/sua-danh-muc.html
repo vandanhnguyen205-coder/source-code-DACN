@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sửa Danh Mục</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+
+<header>
+    <a th:href="@{/admin/danh-muc}" class="logo">QUẢN LÝ DANH MỤC</a>
+    <div class="header-nav">
+        <a th:href="@{/admin/danh-muc}">Quay lại Danh Sách</a>
+    </div>
+</header>
+
+<div class="container" style="max-width: 600px;">
+    <div class="card">
+        <h2 style="font-size: var(--font-xl); font-weight: 700; margin-bottom: 24px; text-align: center;">CẬP NHẬT DANH MỤC</h2>
+
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <form th:action="@{/admin/danh-muc/sua}" method="post">
+            <input type="hidden" name="maDanhMuc" th:value="${danhMuc.maDanhMuc}" />
+
+            <div class="form-group">
+                <label>Mã Danh Mục:</label>
+                <input type="text" th:value="${danhMuc.maDanhMuc}" disabled style="background-color: #f1f5f9;" />
+            </div>
+
+            <div class="form-group">
+                <label>Tên Danh Mục (*):</label>
+                <input type="text" name="tenDanhMuc" th:value="${danhMuc.tenDanhMuc}" required />
+            </div>
+
+            <div class="form-group">
+                <label>Mô Tả Danh Mục:</label>
+                <textarea name="moTa" rows="3" th:text="${danhMuc.moTa}"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" style="padding: 12px; font-size: var(--font-md);">Cập Nhật Danh Mục</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

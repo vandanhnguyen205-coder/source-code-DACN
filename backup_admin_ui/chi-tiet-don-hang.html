@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi Tiết Đơn Hàng</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container my-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-primary">Chi Tiết Đơn Hàng: <span th:text="${donHang.maDonHang}">DH-001</span></h2>
+            <div class="d-flex gap-2">
+                <a th:href="@{/admin/don-hang}" class="btn btn-outline-primary">Danh Sách Đơn Hàng</a>
+                <a th:href="@{/admin}" class="btn btn-outline-secondary">Về Dashboard Admin</a>
+            </div>
+        </div>
+        <div th:if="${successMessage}" class="alert alert-success fw-semibold" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-danger fw-semibold" th:text="${errorMessage}"></div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-dark text-white fw-bold">Thông Tin Khách Hàng</div>
+                    <div class="card-body">
+                        <p><strong>Họ Tên:</strong> <span th:text="${donHang.khachHang.hoTen}">Tên</span></p>
+                        <p><strong>Số Điện Thoại:</strong> <span th:text="${donHang.khachHang.soDienThoai}">SĐT</span></p>
+                        <p><strong>Email:</strong> <span th:text="${donHang.khachHang.email}">Email</span></p>
+                        <p><strong>Địa Chỉ Giao:</strong> <span th:text="${donHang.diaChiGiaoHang}">Địa chỉ</span></p>
+                        <p><strong>Ngày Đặt:</strong> <span th:text="${#temporals.format(donHang.ngayDat, 'dd/MM/yyyy HH:mm')}">Ngay</span></p>
+                        <p th:if="${donHang.maVoucher != null}" class="mb-0">
+                            <strong>Mã Giảm Giá:</strong>
+                            <span class="badge bg-success" th:text="${donHang.maVoucher}"></span>
+                        </p>
+                    </div>
+                </div>
+                <div class="card shadow-sm">
+                    <div class="card-header bg-warning text-dark fw-bold">Cập Nhật Trạng Thái</div>
+                    <div class="card-body">
+                        <form th:action="@{/admin/don-hang/cap-nhat-trang-thai}" method="post">
+                            <input type="hidden" name="maDonHang" th:value="${donHang.maDonHang}" />
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Trạng Thái Đơn Hàng:</label>
+                                <select name="trangThai" class="form-select fw-bold">
+                                    <option value="CHO_XU_LY" th:selected="${donHang.trangThai == 'CHO_XU_LY'}">Chờ xử lý (CHO_XU_LY)</option>
+                                    <option value="DANG_GIAO" th:selected="${donHang.trangThai == 'DANG_GIAO'}">Đang giao (DANG_GIAO)</option>
+                                    <option value="DA_GIAO" th:selected="${donHang.trangThai == 'DA_GIAO'}">Đã giao (DA_GIAO)</option>
+                                    <option value="DA_HUY" th:selected="${donHang.trangThai == 'DA_HUY'}">Đã hủy (DA_HUY)</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-warning w-100 fw-bold">Lưu Trạng Thái</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white fw-bold">Danh Sách Sản Phẩm Đặt Mua</div>
+                    <div class="card-body">
+                        <table class="table table-striped align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Sản Phẩm</th>
+                                    <th>Đơn Giá</th>
+                                    <th>Số Lượng</th>
+                                    <th>Thành Tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="ct : ${donHang.chiTietDonHangs}">
+                                    <td class="fw-bold" th:text="${ct.sanPham.tenSanPham}">Nồi cơm điện</td>
+                                    <td th:text="${#numbers.formatDecimal(ct.donGia, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">0</td>
+                                    <td th:text="${ct.soLuong}">1</td>
+                                    <td class="text-danger fw-bold" th:text="${#numbers.formatDecimal(ct.thanhTien, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <hr>
+                        <div class="text-end">
+                            <p th:if="${donHang.tienGiam != null and donHang.tienGiam > 0}" class="mb-1 text-success">
+                                Giảm Giá Voucher (<span th:text="${donHang.maVoucher}"></span>):
+                                <strong>-<span th:text="${#numbers.formatDecimal(donHang.tienGiam, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">0</span></strong>
+                            </p>
+                            <p class="mb-1">Tiền Hàng (Sau Giảm Giá): <strong th:text="${#numbers.formatDecimal(donHang.tongTien ?: 0, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">0</strong></p>
+                            <p class="mb-1">Phụ Phí Lắp Đặt: <strong th:text="${#numbers.formatDecimal(donHang.phuPhiLapDat ?: 0, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">0</strong></p>
+                            <p class="mb-1">Phụ Phí Giao Hàng: <strong th:text="${#numbers.formatDecimal(donHang.phuPhiGiaoHang ?: 0, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">0</strong></p>
+                            <h4 class="mt-2">Tổng Thanh Toán: <span class="text-danger fw-bold" th:text="${#numbers.formatDecimal((donHang.tongTien ?: 0) + (donHang.phuPhiGiaoHang ?: 0) + (donHang.phuPhiLapDat ?: 0), 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">0 VNĐ</span></h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

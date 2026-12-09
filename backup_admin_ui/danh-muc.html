@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Danh Mục - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+
+<header>
+    <a th:href="@{/admin/danh-muc}" class="logo">QUẢN LÝ DANH MỤC</a>
+    <div class="header-nav">
+        <a th:href="@{/admin/san-pham}">Sản Phẩm</a> | 
+        <a th:href="@{/admin/don-hang}">Đơn Hàng</a> | 
+        <a th:href="@{/admin/tai-khoan}">Tài Khoản</a> | 
+        <a th:href="@{/admin/thong-ke}">Thống Kê</a> | 
+        <a th:href="@{/}" class="btn-admin">Trang Chủ</a>
+    </div>
+</header>
+
+<div class="container" style="max-width: 1000px;">
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 style="font-size: var(--font-xl); font-weight: 700;">DANH SÁCH DANH MỤC SẢN PHẨM</h2>
+            <a th:href="@{/admin/danh-muc/them}" class="btn btn-success">Thêm Danh Mục Mới</a>
+        </div>
+
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <table th:if="${danhSachDanhMuc != null && !danhSachDanhMuc.isEmpty()}">
+            <thead>
+                <tr>
+                    <th>Mã Danh Mục</th>
+                    <th>Tên Danh Mục</th>
+                    <th>Mô Tả</th>
+                    <th>Thao Tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="dm : ${danhSachDanhMuc}">
+                    <td th:text="${dm.maDanhMuc}"></td>
+                    <td th:text="${dm.tenDanhMuc}" style="font-weight: 600;"></td>
+                    <td th:text="${dm.moTa}"></td>
+                    <td>
+                        <a th:href="@{'/admin/danh-muc/sua/' + ${dm.maDanhMuc}}" class="btn btn-warning" style="padding: 6px 12px; font-size: var(--font-sm);">Sửa</a>
+                        <form th:action="@{'/admin/danh-muc/xoa/' + ${dm.maDanhMuc}}" method="post" style="display: inline-block;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa danh mục này?');">
+                            <button type="submit" class="btn btn-danger" style="padding: 6px 12px; font-size: var(--font-sm);">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

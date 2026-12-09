@@ -1,0 +1,34 @@
+<!-- Thanh Header Chức Năng Admin / Nhân Viên Kho -->
+<div class="d-flex justify-content-between align-items-center p-3 mb-4 bg-light border-bottom">
+    
+    <!-- 1. NÚT QUAY LẠI TRANG TRƯỚC -->
+    <div>
+        <button type="button" onclick="history.back()" class="btn btn-outline-secondary me-2">
+            Quay lại trang trước
+        </button>
+        <a href="/admin/products" class="btn btn-outline-primary me-2">Trang Quản Trị</a>
+        <a href="/admin/orders" class="btn btn-outline-info">Quản Lý Đơn & Kho</a>
+    </div>
+
+    <!-- 2. NÚT ĐĂNG XUẤT THOÁT TÀI KHOẢN -->
+    <div class="d-flex align-items-center">
+        <span class="me-3 fw-bold text-dark" th:if="${session.LOGGED_IN_USER != null}">
+            Xin chào: <span th:text="${session.LOGGED_IN_USER.hoTen}"></span> 
+            (<span th:text="${session.LOGGED_IN_USER.vaiTro}"></span>)
+        </span>
+        <a th:href="@{/dang-xuat}" class="btn btn-danger">
+            Đăng xuất
+        </a>
+    </div>
+</div>
+
+<!-- KHU VỰC HIỂN THỊ CẢNH BÁO THIẾU HÀNG CHO ADMIN & NHÂN VIÊN KHO -->
+<div th:if="${sanPhamThieuHang != null and !sanPhamThieuHang.isEmpty()}" class="alert alert-warning alert-dismissible fade show">
+    <h4>CẢNH BÁO TỒN KHO THIẾU HÀNG!</h4>
+    <p>Các sản phẩm sau đây trong kho hiện còn ít hơn 5 cái, cần nhập hàng bổ sung ngay:</p>
+    <ul>
+        <li th:each="sp : ${sanPhamThieuHang}">
+            <strong th:text="${sp.tenSanPham}"></strong> — Tồn kho còn: <span class="badge bg-danger" th:text="${sp.soLuongTon}"></span>
+        </li>
+    </ul>
+</div>

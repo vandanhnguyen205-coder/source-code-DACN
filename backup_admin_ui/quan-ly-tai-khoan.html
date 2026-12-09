@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Tài Khoản - Admin</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; margin: 0; padding: 0; }
+        header { background-color: #212529; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        header a { color: #ffc107; text-decoration: none; font-weight: bold; margin-left: 10px; }
+        .container { max-width: 1000px; margin: 30px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #dee2e6; padding: 12px; text-align: center; font-size: 14px; }
+        th { background-color: #f1f3f5; }
+        .badge-active { background-color: #d1e7dd; color: #0f5132; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+        .badge-locked { background-color: #f8d7da; color: #842029; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+        .btn-toggle { padding: 5px 10px; border-radius: 4px; text-decoration: none; font-size: 12px; font-weight: bold; color: white; }
+        .btn-lock { background-color: #dc3545; }
+        .btn-unlock { background-color: #198754; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>QUẢN LÝ TÀI KHOẢN NGUỜI DÙNG</h2>
+    <div>
+        <a th:href="@{/admin/thong-ke}">Thống Kê</a> | 
+        <a th:href="@{/admin/san-pham}">Sản Phẩm</a> | 
+        <a th:href="@{/admin/ho-tro}" style="color: white; text-decoration: none;">Hỗ Trợ BH</a> | <a th:href="@{/}">Trang Chủ</a>
+    </div>
+</header>
+
+<div class="container">
+    <h3>Danh Sách Tài Khoản Hợp Lệ</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên Đăng Nhập</th>
+                <th>Họ Và Tên</th>
+                <th>Email</th>
+                <th>Vai Trò</th>
+                <th>Trạng Thái</th>
+                <th>Thao Tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="tk : ${danhSachTaiKhoan}">
+                <td th:text="${tk.maTaiKhoan}"></td>
+                <td th:text="${tk.tenDangNhap}" style="font-weight: bold;"></td>
+                <td th:text="${tk.hoTen}"></td>
+                <td th:text="${tk.email}"></td>
+                <td>
+                    <b th:text="${tk.vaiTro}" th:style="${tk.vaiTro.name() == 'ADMIN' ? 'color: #0d6efd;' : 'color: #6c757d;'}"></b>
+                </td>
+                <td>
+                    <span th:if="${tk.trangThai}" class="badge-active">Hoạt động</span>
+                    <span th:if="${!tk.trangThai}" class="badge-locked">Bị khóa</span>
+                </td>
+                <td>
+                    <span th:if="${tk.vaiTro.name() == 'ADMIN'}" style="color: #999; font-size: 12px;">N/A</span>
+                    <a th:if="${tk.vaiTro.name() != 'ADMIN' && tk.trangThai}" 
+                       th:href="@{'/admin/tai-khoan/khoa/' + ${tk.maTaiKhoan}}" 
+                       class="btn-toggle btn-lock" 
+                       onclick="return confirm('Bạn có chắc muốn khóa tài khoản này?')">Khóa</a>
+                    <a th:if="${tk.vaiTro.name() != 'ADMIN' && !tk.trangThai}" 
+                       th:href="@{'/admin/tai-khoan/khoa/' + ${tk.maTaiKhoan}}" 
+                       class="btn-toggle btn-unlock">Mở khóa</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thông Tin Cá Nhân</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link rel="stylesheet" th:href="@{/css/client-theme.css}" />
+</head>
+<body>
+
+<header class="shop-topbar">
+        <a th:href="@{/}" class="shop-brand">Shop Gia Dụng</a>
+        
+        <nav class="shop-nav">
+            <a th:href="@{/}" class="shop-link">Trang chủ</a>
+            <a th:href="@{/order/warranty}" class="shop-link">Tra cứu bảo hành</a>
+            <a th:href="@{/gio-hang}" class="shop-link">Giỏ hàng</a>
+            <th:block th:if="${session.user != null}">
+                <a th:href="@{/don-hang}" class="shop-link">Đơn hàng</a>
+                <a th:href="@{/tai-khoan/ho-so}" class="shop-link">Hồ sơ</a>
+                <a th:if="${session.user.vaiTro != null and session.user.vaiTro.name() == 'ADMIN'}" th:href="@{/admin/thong-ke}" class="shop-btn-admin">Quản Trị</a>
+                <span class="shop-user-greeting" th:text="'Chào, ' + ${session.user.hoTen}"></span>
+                <a th:href="@{/dang-xuat}" class="shop-btn-logout">Đăng xuất</a>
+            </th:block>
+            <th:block th:if="${session.user == null}">
+                <a th:href="@{/dang-nhap}" class="shop-btn-login">Đăng nhập</a>
+                <a th:href="@{/dang-ky}" class="shop-btn-register">Đăng ký</a>
+            </th:block>
+        </nav>
+    </header>
+
+
+<div class="container" style="max-width: 550px;">
+    <div class="card">
+        <h2 style="font-size: var(--font-xl); font-weight: 700; margin-bottom: 24px; text-align: center; color: var(--text-main);">THÔNG TIN CÁ NHÂN</h2>
+
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <form th:action="@{/tai-khoan/ho-so}" method="post">
+            <div class="form-group">
+                <label>Tên Đăng Nhập:</label>
+                <input type="text" th:value="${user.tenDangNhap}" readonly style="background-color: #f1f5f9; cursor: not-allowed;" />
+            </div>
+
+            <div class="form-group">
+                <label>Họ và Tên (*):</label>
+                <input type="text" name="hoTen" th:value="${user.hoTen}" required />
+            </div>
+
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" name="email" th:value="${user.email}" required />
+            </div>
+
+            <div class="form-group">
+                <label>Số Điện Thoại:</label>
+                <input type="text" name="soDienThoai" th:value="${user.soDienThoai}" />
+            </div>
+
+            <div class="form-group">
+                <label>Địa Chỉ Mặc Định:</label>
+                <textarea name="diaChi" rows="3" th:text="${user.diaChi}" placeholder="Nhập địa chỉ nhận hàng mặc định..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" style="padding: 12px; font-size: var(--font-md);">Cập Nhật Thông Tin</button>
+        </form>
+
+        <div style="margin-top: 20px; text-align: center; font-size: var(--font-base); border-top: 1px solid var(--border-color); padding-top: 16px;">
+            <a th:href="@{/tai-khoan/doi-mat-khau}" style="color: var(--primary); font-weight: 600; text-decoration: none; margin-right: 12px;">Đổi Mật Khẩu</a>
+            |
+            <a th:href="@{/don-hang}" style="color: var(--primary); font-weight: 600; text-decoration: none; margin-left: 12px;">Xem Lịch Sử Đơn Hàng</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

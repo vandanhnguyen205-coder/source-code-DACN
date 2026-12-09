@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Yêu Cầu Hỗ Trợ Bảo Hành</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 py-3">
+        <a class="navbar-brand fw-bold" th:href="@{/admin}">TRANG QUẢN TRỊ ADMIN</a>
+        <div class="ms-auto d-flex gap-3 align-items-center">
+            <a th:href="@{/admin}" class="text-warning text-decoration-none">Dashboard</a>
+            <a th:href="@{/admin/san-pham}" class="text-warning text-decoration-none">Sản Phẩm</a>
+            <a th:href="@{/admin/danh-muc}" class="text-warning text-decoration-none">Danh Mục</a>
+            <a th:href="@{/admin/don-hang}" class="text-warning text-decoration-none">Đơn Hàng</a>
+            <a th:href="@{/admin/ho-tro}" class="text-white fw-bold text-decoration-none">Hỗ Trợ BH</a>
+            <a th:href="@{/}" class="btn btn-outline-light btn-sm">Về Trang Chủ</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h4 class="mb-0 fw-bold">Danh Sách Yêu Cầu Hỗ Trợ Kỹ Thuật &amp; Bảo Hành Tận Nhà</h4>
+                <span class="badge bg-primary fs-6" th:text="'Tổng: ' + ${#lists.size(danhSachYeuCau)} + ' phiếu'"></span>
+            </div>
+            <div class="card-body">
+                <div th:if="${successMessage}" class="alert alert-success fw-semibold" th:text="${successMessage}"></div>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Mã Phiếu</th>
+                                <th>Sổ Bảo Hành / Serial</th>
+                                <th>Thiết Bị</th>
+                                <th>SĐT Khách</th>
+                                <th>Mô Tả Sự Cố</th>
+                                <th>Ngày Gửi</th>
+                                <th>Trạng Thái</th>
+                                <th>Cập Nhật Tiến Độ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:if="${#lists.isEmpty(danhSachYeuCau)}">
+                                <td colspan="8" class="text-center text-muted py-4">Chưa có yêu cầu hỗ trợ bảo hành nào.</td>
+                            </tr>
+                            <tr th:each="yc : ${danhSachYeuCau}">
+                                <td class="fw-bold text-primary" th:text="${yc.maYeuCau}"></td>
+                                <td>
+                                    <div class="fw-semibold" th:text="${yc.soBaoHanh.maSoBaoHanh}"></div>
+                                    <small class="text-muted" th:text="${yc.soBaoHanh.maSerial}"></small>
+                                </td>
+                                <td th:text="${yc.soBaoHanh.tenSanPham}"></td>
+                                <td th:text="${yc.soBaoHanh.soDienThoaiKhachHang}"></td>
+                                <td style="max-width: 240px;" th:text="${yc.moTaSuCo}"></td>
+                                <td th:text="${#temporals.format(yc.ngayTao, 'dd/MM/yyyy HH:mm')}"></td>
+                                <td>
+                                    <span th:if="${yc.trangThai == 'PENDING'}" class="badge bg-warning text-dark">Chờ tiếp nhận (PENDING)</span>
+                                    <span th:if="${yc.trangThai == 'IN_PROGRESS'}" class="badge bg-info text-dark">Đang sửa chữa (IN_PROGRESS)</span>
+                                    <span th:if="${yc.trangThai == 'RESOLVED'}" class="badge bg-primary">Đã sửa xong (RESOLVED)</span>
+                                    <span th:if="${yc.trangThai == 'CLOSED'}" class="badge bg-success">Đã đóng (CLOSED)</span>
+                                    <span th:if="${yc.trangThai == 'REJECTED'}" class="badge bg-danger">Từ chối (REJECTED)</span>
+                                </td>
+                                <td>
+                                    <form th:action="@{/admin/ho-tro/cap-nhat}" method="post" class="d-flex gap-1">
+                                        <input type="hidden" name="maYeuCau" th:value="${yc.maYeuCau}" />
+                                        <select name="trangThai" class="form-select form-select-sm">
+                                            <option value="PENDING" th:selected="${yc.trangThai == 'PENDING'}">Chờ tiếp nhận</option>
+                                            <option value="IN_PROGRESS" th:selected="${yc.trangThai == 'IN_PROGRESS'}">Đang sửa chữa</option>
+                                            <option value="RESOLVED" th:selected="${yc.trangThai == 'RESOLVED'}">Đã sửa xong</option>
+                                            <option value="CLOSED" th:selected="${yc.trangThai == 'CLOSED'}">Đã đóng</option>
+                                            <option value="REJECTED" th:selected="${yc.trangThai == 'REJECTED'}">Từ chối</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-warning fw-bold">Lưu</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Sản Phẩm - Admin</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-main: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --border-color: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: var(--bg-main); color: var(--text-main); line-height: 1.5; }
+        header { background-color: #0f172a; color: white; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        header a { color: #f59e0b; text-decoration: none; font-weight: 600; margin-left: 12px; font-size: 14px; }
+        .container { max-width: 1240px; margin: 30px auto; padding: 28px; background: white; border-radius: 16px; border: 1px solid var(--border-color); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .action-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .action-bar h3 { font-size: 20px; font-weight: 700; color: var(--text-main); }
+        .btn { padding: 9px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; cursor: pointer; border: none; display: inline-block; font-size: 14px; }
+        .btn-add { background-color: #10b981; color: white; }
+        .btn-add:hover { background-color: #059669; }
+        .btn-edit { background-color: #f59e0b; color: #0f172a; padding: 6px 12px; font-size: 13px; }
+        .btn-delete { background-color: #ef4444; color: white; padding: 6px 12px; font-size: 13px; }
+        .alert-success { background-color: #d1fae5; color: #065f46; padding: 12px 16px; border-radius: 8px; margin-bottom: 18px; font-weight: 600; }
+        .alert-warning { background-color: #fef3c7; color: #92400e; padding: 12px 16px; border-radius: 8px; margin-bottom: 18px; font-weight: 600; }
+        .alert-error { background-color: #fee2e2; color: #991b1b; padding: 12px 16px; border-radius: 8px; margin-bottom: 18px; font-weight: 600; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-color); }
+        th, td { padding: 14px 16px; text-align: left; font-size: 14px; border-bottom: 1px solid var(--border-color); }
+        th { background-color: #f1f5f9; font-weight: 700; color: #475569; }
+        tr:last-child td { border-bottom: none; }
+        .img-thumb { width: 52px; height: 52px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-color); }
+        .badge-active { background-color: #d1fae5; color: #065f46; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .badge-inactive { background-color: #fee2e2; color: #991b1b; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+    </style>
+</head>
+<body>
+<header>
+    <h2>TRANG QUẢN TRỊ ADMIN</h2>
+    <div>
+        <span>Xin chào, <b th:text="${user.hoTen}"></b></span> | 
+        <a th:href="@{/admin}">Dashboard</a> | 
+        <a th:href="@{/admin/danh-muc}">Quản Lý Danh Mục</a> | 
+        <a th:href="@{/admin/don-hang}">Đơn Hàng</a> | 
+        <a th:href="@{/}">Về Trang Chủ</a>
+    </div>
+</header>
+<div class="container">
+    <div th:if="${successMessage}" class="alert-success" th:text="${successMessage}"></div>
+    <div th:if="${warningMessage}" class="alert-warning" th:text="${warningMessage}"></div>
+    <div th:if="${errorMessage}" class="alert-error" th:text="${errorMessage}"></div>
+    <div class="action-bar">
+        <h3>Quản Lý Danh Sách Sản Phẩm</h3>
+        <a th:href="@{/admin/san-pham/them}" class="btn btn-add">+ Thêm Sản Phẩm Mới</a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Mã SP</th>
+                <th>Hình Ảnh</th>
+                <th>Tên Sản Phẩm</th>
+                <th>Danh Mục</th>
+                <th>Giá Bán</th>
+                <th>Tồn Kho</th>
+                <th>Trạng Thái</th>
+                <th>Thao Tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="sp : ${danhSachSanPham}">
+                <td th:text="${sp.maSanPham}"></td>
+                <td>
+                    <img class="img-thumb" 
+                         th:src="${sp.hinhAnh != null && !sp.hinhAnh.isEmpty() ? sp.hinhAnh : 'https://via.placeholder.com/50'}" />
+                </td>
+                <td th:text="${sp.tenSanPham}" style="font-weight: 600;"></td>
+                <td th:text="${sp.danhMuc?.tenDanhMuc}"></td>
+                <td th:text="${#numbers.formatDecimal(sp.giaBan, 0, 'POINT', 0, 'POINT')} + ' VNĐ'"></td>
+                <td th:text="${sp.soLuongTon}"></td>
+                <td>
+                    <span th:if="${sp.trangThai}" class="badge-active">Đang bán</span>
+                    <span th:if="${!sp.trangThai}" class="badge-inactive">Ngừng bán</span>
+                </td>
+                <td>
+                    <a th:href="@{'/admin/san-pham/sua/' + ${sp.maSanPham}}" class="btn btn-edit">Sửa</a>
+                    <a th:href="@{'/admin/san-pham/xoa/' + ${sp.maSanPham}}" 
+                       class="btn btn-delete" 
+                       onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')">Xóa</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

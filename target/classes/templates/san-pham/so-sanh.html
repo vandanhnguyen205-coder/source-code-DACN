@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>So Sánh Sản Phẩm</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link rel="stylesheet" th:href="@{/css/client-theme.css}" />
+</head>
+<body>
+
+<header class="shop-topbar">
+        <a th:href="@{/}" class="shop-brand">Shop Gia Dụng</a>
+        
+        <nav class="shop-nav">
+            <a th:href="@{/}" class="shop-link">Trang chủ</a>
+            <a th:href="@{/order/warranty}" class="shop-link">Tra cứu bảo hành</a>
+            <a th:href="@{/gio-hang}" class="shop-link">Giỏ hàng</a>
+            <th:block th:if="${session.user != null}">
+                <a th:href="@{/don-hang}" class="shop-link">Đơn hàng</a>
+                <a th:href="@{/tai-khoan/ho-so}" class="shop-link">Hồ sơ</a>
+                <a th:if="${session.user.vaiTro != null and session.user.vaiTro.name() == 'ADMIN'}" th:href="@{/admin/thong-ke}" class="shop-btn-admin">Quản Trị</a>
+                <span class="shop-user-greeting" th:text="'Chào, ' + ${session.user.hoTen}"></span>
+                <a th:href="@{/dang-xuat}" class="shop-btn-logout">Đăng xuất</a>
+            </th:block>
+            <th:block th:if="${session.user == null}">
+                <a th:href="@{/dang-nhap}" class="shop-btn-login">Đăng nhập</a>
+                <a th:href="@{/dang-ky}" class="shop-btn-register">Đăng ký</a>
+            </th:block>
+        </nav>
+    </header>
+
+
+<div class="container" style="max-width: 1200px;">
+    <a th:href="@{/}" class="btn-back">Quay lại danh sách sản phẩm</a>
+
+    <div class="card">
+        <h2 style="font-size: var(--font-xl); margin-bottom: 20px;">BẢNG SO SÁNH THÔNG SỐ KỸ THUẬT</h2>
+
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <div th:if="${danhSachSanPham != null && !danhSachSanPham.isEmpty()}">
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th class="spec-header">Tiêu chí so sánh</th>
+                        <th th:each="sp : ${danhSachSanPham}">
+                            <div style="padding: 10px 0;">
+                                <img th:src="${sp.hinhAnh != null && !sp.hinhAnh.isEmpty() ? sp.hinhAnh : 'https://via.placeholder.com/150'}" 
+                                     style="width: 140px; height: 140px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 10px;" />
+                                <div style="font-size: var(--font-md); font-weight: 700; height: 42px; overflow: hidden;" th:text="${sp.tenSanPham}"></div>
+                                <div style="color: var(--danger); font-size: var(--font-lg); font-weight: 800; margin: 8px 0;" th:text="${#numbers.formatDecimal(sp.giaBan, 0, 'POINT', 0, 'POINT')} + ' VNĐ'"></div>
+                                
+                                <form th:action="@{/gio-hang/them}" method="post" style="display: flex; justify-content: center;">
+                                    <input type="hidden" name="maSanPham" th:value="${sp.maSanPham}" />
+                                    <input type="hidden" name="soLuong" value="1" />
+                                    <button type="submit" class="btn btn-success" style="font-size: var(--font-sm); padding: 8px 16px;" th:disabled="${sp.soLuongTon <= 0}">
+                                        Thêm vào giỏ
+                                    </button>
+                                </form>
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="spec-header">Thương hiệu</td>
+                        <td th:each="sp : ${danhSachSanPham}" th:text="${sp.thuongHieu ?: 'Đang cập nhật'}"></td>
+                    </tr>
+                    <tr>
+                        <td class="spec-header">Danh mục</td>
+                        <td th:each="sp : ${danhSachSanPham}" th:text="${sp.danhMuc?.tenDanhMuc}"></td>
+                    </tr>
+                    <tr>
+                        <td class="spec-header">Thời hạn bảo hành</td>
+                        <td th:each="sp : ${danhSachSanPham}" th:text="${sp.thoiHanBaoHanhThang} + ' tháng'"></td>
+                    </tr>
+                    <tr>
+                        <td class="spec-header">Tình trạng tồn kho</td>
+                        <td th:each="sp : ${danhSachSanPham}">
+                            <span th:if="${sp.soLuongTon > 0}" class="badge badge-active">Còn hàng (<span th:text="${sp.soLuongTon}"></span>)</span>
+                            <span th:if="${sp.soLuongTon <= 0}" class="badge badge-inactive">Hết hàng</span>
+                        </td>
+                    </tr>
+
+                    <!-- Bóc tách các thông số JSON động -->
+                    <tr th:each="key : ${allSpecKeys}">
+                        <td class="spec-header" th:text="${key}"></td>
+                        <td th:each="specMap : ${specsList}" th:text="${specMap.get(key) != null ? specMap.get(key) : '-'}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

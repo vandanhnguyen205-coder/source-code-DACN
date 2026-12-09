@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${sanPham.tenSanPham}">Chi Tiết Sản Phẩm</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-main: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --danger: #ef4444;
+            --success: #10b981;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: var(--bg-main); color: var(--text-main); line-height: 1.5; }
+        header { background: #1e293b; color: white; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        header a { color: white; text-decoration: none; font-weight: 600; }
+        .container { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
+        .btn-back { display: inline-flex; align-items: center; margin-bottom: 20px; color: var(--primary); text-decoration: none; font-weight: 600; font-size: 14px; }
+        .btn-back:hover { text-decoration: underline; }
+        .product-card-detail { background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border-color); padding: 32px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+        .product-main { display: flex; gap: 48px; }
+        .product-img-box { width: 42%; text-align: center; }
+        .product-img-box img { width: 100%; max-height: 380px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border-color); background: #f8fafc; }
+        .product-info { width: 58%; }
+        .product-info h2 { font-size: 24px; font-weight: 700; color: var(--text-main); margin-bottom: 12px; line-height: 1.3; }
+        .product-brand { color: var(--text-muted); font-size: 14px; margin-bottom: 16px; }
+        .product-brand b { color: var(--text-main); }
+        .product-price { font-size: 28px; color: var(--danger); font-weight: 800; margin-bottom: 20px; }
+        .spec-box { background: #f8fafc; border: 1px solid var(--border-color); padding: 18px; border-radius: 10px; margin-bottom: 24px; font-size: 14px; }
+        .spec-box b { color: var(--text-main); }
+        .spec-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .spec-table td { padding: 6px 8px; border-bottom: 1px solid var(--border-color); font-size: 13px; }
+        .spec-table td:first-child { font-weight: 600; color: var(--text-muted); width: 40%; }
+        .badge-stop { display: inline-block; background: #fee2e2; color: #b91c1c; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 700; margin-bottom: 14px; }
+        .form-add-cart { display: flex; gap: 12px; align-items: center; }
+        .form-add-cart input[type="number"] { width: 80px; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; text-align: center; font-size: 15px; font-weight: 600; outline: none; }
+        .btn-add { background-color: var(--success); color: white; border: none; padding: 12px 24px; font-weight: 700; border-radius: 8px; cursor: pointer; font-size: 15px; transition: background 0.2s; }
+        .btn-add:hover { background-color: #059669; }
+        .btn-add:disabled { background-color: #cbd5e1; cursor: not-allowed; }
+        
+        .review-section { margin-top: 40px; border-top: 1px solid var(--border-color); padding-top: 32px; }
+        .review-section h3 { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+        .rating-avg { background: #fef3c7; color: #92400e; padding: 12px 20px; border-radius: 10px; font-size: 16px; font-weight: 700; display: inline-block; margin-bottom: 24px; }
+        .review-box { background: #f8fafc; border: 1px solid var(--border-color); padding: 16px; border-radius: 10px; margin-bottom: 14px; }
+        .review-header { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 14px; }
+        .stars { color: #d97706; font-size: 14px; font-weight: 700; }
+        .alert-success { background-color: #d1fae5; color: #065f46; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; font-weight: 500; }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/client-theme.css}" />
+</head>
+<body>
+<header>
+    <h2><a th:href="@{/}">Shop Gia Dụng</a></h2>
+    <div>
+        <a th:href="@{/order/warranty}">Tra cứu bảo hành</a> | 
+        <a th:href="@{/gio-hang}">Giỏ hàng</a> | 
+        <a th:href="@{/}">Trang chủ</a>
+    </div>
+</header>
+<div class="container">
+    <a th:href="@{/}" class="btn-back">Quay lại danh sách sản phẩm</a>
+    <div class="product-card-detail">
+        <div class="product-main">
+            <div class="product-img-box">
+                <img th:src="${sanPham.hinhAnh != null && !sanPham.hinhAnh.isEmpty() ? sanPham.hinhAnh : 'https://via.placeholder.com/350'}" />
+            </div>
+            <div class="product-info">
+                <span th:if="${sanPham.trangThai != null && !sanPham.trangThai}" class="badge-stop">Sản phẩm đã ngừng kinh doanh</span>
+                <h2 th:text="${sanPham.tenSanPham}"></h2>
+                <div class="product-brand">
+                    Thương hiệu: <b th:text="${sanPham.thuongHieu ?: 'Đang cập nhật'}"></b> | 
+                    Danh mục: <b th:text="${sanPham.danhMuc?.tenDanhMuc}"></b>
+                </div>
+                <div class="product-price" th:text="${#numbers.formatDecimal(sanPham.giaBan, 0, 'POINT', 0, 'POINT')} + ' VNĐ'"></div>
+                <div class="spec-box">
+                    <b>Mô tả & Thông số kỹ thuật:</b>
+                    <table th:if="${specsMap != null && !specsMap.isEmpty()}" class="spec-table">
+                        <tr th:each="entry : ${specsMap}">
+                            <td th:text="${entry.key}"></td>
+                            <td th:text="${entry.value}"></td>
+                        </tr>
+                    </table>
+                    <p th:if="${specsMap == null || specsMap.isEmpty()}" style="margin-top: 6px; color: #475569;" th:text="${sanPham.thongSoKyThuatJson ?: 'Chưa có thông số chi tiết.'}"></p>
+                    <p style="margin-top: 10px; color: #475569;">Thời hạn bảo hành: <b th:text="${sanPham.thoiHanBaoHanhThang}"></b> tháng</p>
+                    <p style="margin-top: 6px; color: #475569;">Tồn kho: <b th:text="${sanPham.soLuongTon}"></b> sản phẩm</p>
+                </div>
+                <form th:action="@{/gio-hang/them}" method="post" class="form-add-cart">
+                    <input type="hidden" name="maSanPham" th:value="${sanPham.maSanPham}" />
+                    <label style="font-weight: 600;">Số lượng:</label>
+                    <input type="number" name="soLuong" value="1" min="1" th:max="${sanPham.soLuongTon}"
+                           th:disabled="${sanPham.soLuongTon <= 0 || (sanPham.trangThai != null && !sanPham.trangThai)}" />
+                    <button type="submit" class="btn-add"
+                            th:disabled="${sanPham.soLuongTon <= 0 || (sanPham.trangThai != null && !sanPham.trangThai)}">
+                        Thêm vào giỏ
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="review-section">
+            <h3>ĐÁNH GIÁ VÀ NHẬN XÉT CỦA KHÁCH HÀNG</h3>
+            
+            <div class="rating-avg">
+                Đánh giá trung bình: <span style="color: #dc2626;" th:text="${diemTB}"></span> / 5 điểm
+            </div>
+            <div th:if="${successMessage}" class="alert-success" th:text="${successMessage}"></div>
+            <div th:if="${user != null}" style="background: #eff6ff; border: 1px solid #bfdbfe; padding: 20px; border-radius: 12px; margin-bottom: 24px;">
+                <h4 style="margin-bottom: 12px; font-size: 15px; color: #1e40af;">Gửi đánh giá của bạn:</h4>
+                <form th:action="@{/san-pham/danh-gia}" method="post">
+                    <input type="hidden" name="maSanPham" th:value="${sanPham.maSanPham}" />
+                    
+                    <div style="margin-bottom: 12px;">
+                        <label style="font-size: 14px; font-weight: 600;">Chọn mức đánh giá:</label>
+                        <select name="soSao" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1; outline: none; margin-left: 8px;">
+                            <option value="5">5 sao (5/5 - Rất tốt)</option>
+                            <option value="4">4 sao (4/5 - Tốt)</option>
+                            <option value="3">3 sao (3/5 - Bình thường)</option>
+                            <option value="2">2 sao (2/5 - Tạm được)</option>
+                            <option value="1">1 sao (1/5 - Kém)</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 12px;">
+                        <textarea name="binhLuan" rows="3" required placeholder="Nhập cảm nhận của bạn về sản phẩm..." style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; font-family: inherit;"></textarea>
+                    </div>
+                    <button type="submit" style="background-color: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer;">Gửi Đánh Giá</button>
+                </form>
+            </div>
+            <div th:if="${user == null}" style="margin-bottom: 20px; color: var(--text-muted); font-size: 14px;">
+                Vui lòng <a th:href="@{/dang-nhap(redirect='/san-pham/' + ${sanPham.maSanPham})}" style="color: var(--primary); font-weight: 600;">Đăng nhập</a> để viết đánh giá cho sản phẩm này.
+            </div>
+            <div th:if="${danhGiaList.isEmpty()}" style="color: var(--text-muted); font-size: 14px;">Chưa có nhận xét nào cho sản phẩm này.</div>
+            <div th:each="dg : ${danhGiaList}" class="review-box">
+                <div class="review-header">
+                    <b>Người dùng: <span th:text="${dg.taiKhoan?.hoTen}"></span></b>
+                    <span style="color: var(--text-muted);" th:text="${#temporals.format(dg.ngayDanhGia, 'dd/MM/yyyy HH:mm')}"></span>
+                </div>
+                <div class="stars">
+                    Đánh giá: <span th:text="${dg.soSao}"></span>/5 sao
+                </div>
+                <p style="margin-top: 8px; color: #334155; font-size: 14px;" th:text="${dg.binhLuan}"></p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

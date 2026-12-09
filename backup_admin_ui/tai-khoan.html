@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Tài Khoản - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+
+<header>
+    <a th:href="@{/admin/tai-khoan}" class="logo">QUẢN LÝ TÀI KHOẢN</a>
+    <div class="header-nav">
+        <a th:href="@{/admin/san-pham}">Sản Phẩm</a> | 
+        <a th:href="@{/admin/danh-muc}">Danh Mục</a> | 
+        <a th:href="@{/admin/don-hang}">Đơn Hàng</a> | 
+        <a th:href="@{/admin/thong-ke}">Thống Kê</a> | 
+        <a th:href="@{/}" class="btn-admin">Trang Chủ</a>
+    </div>
+</header>
+
+<div class="container" style="max-width: 1100px;">
+    <div class="card">
+        <h2 style="font-size: var(--font-xl); font-weight: 700; margin-bottom: 20px;">DANH SÁCH TÀI KHOẢN HỆ THỐNG</h2>
+
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <table th:if="${danhSachTaiKhoan != null && !danhSachTaiKhoan.isEmpty()}">
+            <thead>
+                <tr>
+                    <th>Mã TK</th>
+                    <th>Tên Đăng Nhập</th>
+                    <th>Họ và Tên</th>
+                    <th>Email</th>
+                    <th>Số Điện Thoại</th>
+                    <th>Vai Trò</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="tk : ${danhSachTaiKhoan}">
+                    <td th:text="${tk.maTaiKhoan}"></td>
+                    <td th:text="${tk.tenDangNhap}" style="font-weight: 600;"></td>
+                    <td th:text="${tk.hoTen}"></td>
+                    <td th:text="${tk.email}"></td>
+                    <td th:text="${tk.soDienThoai}"></td>
+                    <td>
+                        <span th:if="${tk.vaiTro != null && tk.vaiTro.name() == 'ADMIN'}" class="badge badge-huy">Quản trị viên</span>
+                        <span th:if="${tk.vaiTro == null || tk.vaiTro.name() == 'KHACH_HANG'}" class="badge badge-active">Khách hàng</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

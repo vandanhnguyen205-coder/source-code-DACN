@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi Tiết Đơn Hàng</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link rel="stylesheet" th:href="@{/css/client-theme.css}" />
+</head>
+<body>
+<header>
+    <a th:href="@{/}" class="logo">Shop Gia Dụng</a>
+    <a th:href="@{/don-hang}">Quay lại Lịch sử</a>
+</header>
+<div class="container" style="max-width: 900px;">
+    <div class="card">
+        <h3 style="font-size: var(--font-xl); margin-bottom: 20px;">CHI TIẾT ĐƠN HÀNG: <span th:text="${donHang.maDonHang}"></span></h3>
+        <div style="background: #f8fafc; border: 1px solid var(--border-color); padding: 18px; border-radius: 10px; margin-bottom: 24px;">
+            <p><b>Ngày đặt:</b> <span th:text="${#temporals.format(donHang.ngayDat, 'dd/MM/yyyy HH:mm')}"></span></p>
+            <p style="margin-top: 6px;"><b>Địa chỉ nhận hàng:</b> <span th:text="${donHang.diaChiGiaoHang}"></span></p>
+            <p th:if="${donHang.maVoucher != null}" style="margin-top: 6px;"><b>Mã giảm giá đã dùng:</b> <span th:text="${donHang.maVoucher}" style="color: #059669; font-weight: 700;"></span></p>
+            <p style="margin-top: 6px;"><b>Trạng thái:</b> 
+                <span th:if="${donHang.trangThai == 'CHO_XU_LY'}" class="badge badge-cho">Chờ xử lý</span>
+                <span th:if="${donHang.trangThai == 'DANG_GIAO'}" class="badge badge-giao">Đang giao</span>
+                <span th:if="${donHang.trangThai == 'DA_GIAO'}" class="badge badge-da-giao">Đã giao</span>
+                <span th:if="${donHang.trangThai == 'DA_HUY'}" class="badge badge-huy">Đã hủy</span>
+            </p>
+        </div>
+        <h4 style="font-size: var(--font-md); font-weight: 700; margin-bottom: 10px;">Danh Sách Sản Phẩm</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Sản Phẩm</th>
+                    <th>Đơn Giá</th>
+                    <th>Số Lượng</th>
+                    <th>Thành Tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="ct : ${chiTietList}">
+                    <td th:text="${ct.sanPham.tenSanPham}"></td>
+                    <td th:text="${#numbers.formatDecimal(ct.donGia, 0, 'POINT', 0, 'POINT')} + ' VNĐ'"></td>
+                    <td th:text="${ct.soLuong}"></td>
+                    <td th:text="${#numbers.formatDecimal(ct.thanhTien, 0, 'POINT', 0, 'POINT')} + ' VNĐ'" style="color: var(--danger); font-weight: 700;"></td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="text-align: right; margin-top: 20px;">
+            <p th:if="${donHang.tienGiam != null and donHang.tienGiam > 0}" style="color: #059669;">Đã giảm giá Voucher: <b>-<span th:text="${#numbers.formatDecimal(donHang.tienGiam, 0, 'POINT', 0, 'POINT')} + ' VNĐ'"></span></b></p>
+            <p style="margin-top: 4px;">Tiền hàng (sau giảm giá): <b th:text="${#numbers.formatDecimal(donHang.tongTien ?: 0, 0, 'POINT', 0, 'POINT')} + ' VNĐ'"></b></p>
+            <p style="margin-top: 4px;">Phí vận chuyển: <b th:text="${#numbers.formatDecimal(donHang.phuPhiGiaoHang ?: 0, 0, 'POINT', 0, 'POINT')} + ' VNĐ'"></b></p>
+            <p th:if="${donHang.phuPhiLapDat != null and donHang.phuPhiLapDat > 0}" style="margin-top: 4px;">Phí lắp đặt tận nhà: <b th:text="${#numbers.formatDecimal(donHang.phuPhiLapDat, 0, 'POINT', 0, 'POINT')} + ' VNĐ'"></b></p>
+            <h3 style="color: var(--danger); font-size: var(--font-lg); margin-top: 8px;">Tổng Cộng: <span th:text="${#numbers.formatDecimal((donHang.tongTien ?: 0) + (donHang.phuPhiGiaoHang ?: 0) + (donHang.phuPhiLapDat ?: 0), 0, 'POINT', 0, 'POINT')} + ' VNĐ'"></span></h3>
+        </div>
+        <div th:if="${donHang.trangThai == 'CHO_XU_LY'}" style="margin-top: 20px;">
+            <form th:action="@{/don-hang/huy}" method="post" onsubmit="return confirm('Bạn có chắc chắn muốn hủy đơn hàng này?')">
+                <input type="hidden" name="maDonHang" th:value="${donHang.maDonHang}" />
+                <button type="submit" class="btn btn-danger">Hủy Đơn Hàng Này</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

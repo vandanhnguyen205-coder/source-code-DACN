@@ -1,0 +1,39 @@
+:root {
+    --bs-primary: #2563eb;
+    --bs-primary-rgb: 37, 99, 235;
+    --bs-success: #10b981;
+    --bs-success-rgb: 16, 185, 129;
+    --bs-danger: #ef4444;
+    --bs-danger-rgb: 239, 68, 68;
+    --bs-secondary: #64748b;
+    --bs-secondary-rgb: 100, 116, 139;
+    --bs-body-bg: #f8fafc;
+    --bs-body-color: #0f172a;
+    --bs-border-color: #e2e8f0;
+}
+
+body.site-theme {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.site-theme.bg-light {
+    background-color: #f8fafc !important;
+}
+
+.site-theme .navbar.bg-primary {
+    background-color: #1e293b !important;
+}
+
+.site-theme .table-primary {
+    --bs-table-bg: #eff6ff;
+    --bs-table-color: #1e293b;
+}
+
+.site-theme .card,
+.site-theme .card-custom {
+    border-color: #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}

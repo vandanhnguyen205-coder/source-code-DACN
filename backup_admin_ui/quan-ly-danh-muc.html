@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Danh Mục - Admin</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; margin: 0; padding: 0; }
+        header { background-color: #212529; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        header a { color: #ffc107; text-decoration: none; font-weight: bold; margin-left: 10px; }
+        .container { max-width: 900px; margin: 30px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .action-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .btn { padding: 8px 16px; border-radius: 4px; text-decoration: none; font-weight: bold; cursor: pointer; border: none; display: inline-block; }
+        .btn-add { background-color: #198754; color: white; }
+        .btn-edit { background-color: #ffc107; color: #212529; padding: 5px 10px; font-size: 13px; text-decoration: none; }
+        .btn-delete { background-color: #dc3545; color: white; padding: 5px 10px; font-size: 13px; text-decoration: none; }
+        .alert-success { background-color: #d1e7dd; color: #0f5132; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; font-weight: 600; }
+        .alert-error { background-color: #f8d7da; color: #842029; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; font-weight: 600; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #dee2e6; padding: 12px; text-align: left; font-size: 14px; }
+        th { background-color: #f1f3f5; font-weight: 600; }
+    </style>
+</head>
+<body>
+<header>
+    <h2>TRANG QUẢN TRỊ ADMIN</h2>
+    <div>
+        <a th:href="@{/admin}">Dashboard</a> | 
+        <a th:href="@{/admin/san-pham}">Sản Phẩm</a> | 
+        <a th:href="@{/admin/don-hang}">Đơn Hàng</a> | 
+        <a th:href="@{/}">Về Trang Chủ</a>
+    </div>
+</header>
+<div class="container">
+    <div th:if="${successMessage}" class="alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert-error" th:text="${errorMessage}"></div>
+    <div class="action-bar">
+        <h3>Quản Lý Danh Mục Sản Phẩm</h3>
+        <a th:href="@{/admin/danh-muc/them}" class="btn btn-add">+ Thêm Danh Mục Mới</a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Mã Danh Mục</th>
+                <th>Tên Danh Mục</th>
+                <th>Mô Tả</th>
+                <th>Thao Tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="dm : ${danhSachDanhMuc}">
+                <td th:text="${dm.maDanhMuc}"></td>
+                <td th:text="${dm.tenDanhMuc}" style="font-weight: bold;"></td>
+                <td th:text="${dm.moTa}"></td>
+                <td>
+                    <a th:href="@{'/admin/danh-muc/sua/' + ${dm.maDanhMuc}}" class="btn btn-edit">Sửa</a>
+                    <a th:href="@{'/admin/danh-muc/xoa/' + ${dm.maDanhMuc}}" 
+                       class="btn btn-delete" 
+                       onclick="return confirm('Bạn có chắc chắn muốn xóa danh mục này?')">Xóa</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

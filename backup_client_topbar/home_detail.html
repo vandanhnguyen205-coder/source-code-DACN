@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi Tiết Sản Phẩm</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/client-theme.css}" />
+</head>
+<body class="bg-light">
+    <div class="container my-5">
+        <div class="card shadow">
+            <div class="card-body">
+                <h2 th:text="${sanPham.tenSanPham}">Chi Tiet San Pham</h2>
+                <h4 class="text-danger" th:text="${sanPham.giaBan} + ' VNĐ'">1.000.000 VNĐ</h4>
+                <a href="/" class="btn btn-secondary mt-3">Quay lại trang chủ</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

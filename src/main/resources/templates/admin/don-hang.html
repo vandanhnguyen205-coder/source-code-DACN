@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Đơn Hàng - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+<style id="unified-admin-theme">
+    body {
+        margin: 0 !important;
+        background-color: #f1f5f9 !important;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    }
+    .admin-topbar {
+        background-color: #0f172a !important;
+        color: #ffffff !important;
+        padding: 15px 32px !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        gap: 12px !important;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18) !important;
+    }
+    .admin-topbar-brand {
+        color: #ffffff !important;
+        font-size: 20px !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.4px !important;
+        text-transform: uppercase !important;
+        text-decoration: none !important;
+    }
+    .admin-topbar-nav {
+        display: flex !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        font-size: 14px !important;
+    }
+    .admin-topbar-sep {
+        color: #64748b !important;
+        user-select: none !important;
+    }
+    .admin-topbar-link {
+        color: #facc15 !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+        padding: 4px 6px !important;
+        border-radius: 6px !important;
+        transition: all 0.15s ease !important;
+    }
+    .admin-topbar-link:hover {
+        color: #fef08a !important;
+        background-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    .admin-topbar-link.active {
+        color: #ffffff !important;
+        background-color: rgba(250, 204, 21, 0.22) !important;
+        font-weight: 700 !important;
+    }
+    .admin-topbar-home {
+        background-color: #f59e0b !important;
+        color: #0f172a !important;
+        font-weight: 700 !important;
+        font-size: 14px !important;
+        padding: 7px 14px !important;
+        border-radius: 6px !important;
+        text-decoration: none !important;
+        margin-left: 6px !important;
+        border: none !important;
+        display: inline-block !important;
+    }
+    .admin-topbar-home:hover {
+        background-color: #d97706 !important;
+        color: #ffffff !important;
+    }
+    /* Đồng bộ màu sắc các nút bấm thao tác trên toàn bộ trang Admin */
+    .btn-success, a.btn-success, button.btn-success {
+        background-color: #10b981 !important;
+        border-color: #10b981 !important;
+        color: #ffffff !important;
+        font-weight: 600 !important;
+        border-radius: 6px !important;
+    }
+    .btn-success:hover {
+        background-color: #059669 !important;
+        border-color: #059669 !important;
+    }
+    .btn-warning, a.btn-warning, button.btn-warning {
+        background-color: #f59e0b !important;
+        border-color: #f59e0b !important;
+        color: #111827 !important;
+        font-weight: 600 !important;
+        border-radius: 6px !important;
+    }
+    .btn-warning:hover {
+        background-color: #d97706 !important;
+        border-color: #d97706 !important;
+        color: #ffffff !important;
+    }
+    .btn-danger, a.btn-danger, button.btn-danger {
+        background-color: #ef4444 !important;
+        border-color: #ef4444 !important;
+        color: #ffffff !important;
+        font-weight: 600 !important;
+        border-radius: 6px !important;
+    }
+    .btn-danger:hover {
+        background-color: #dc2626 !important;
+        border-color: #dc2626 !important;
+    }
+    .btn-primary, a.btn-primary, button.btn-primary {
+        background-color: #2563eb !important;
+        border-color: #2563eb !important;
+        color: #ffffff !important;
+        font-weight: 600 !important;
+        border-radius: 6px !important;
+    }
+    .btn-primary:hover {
+        background-color: #1d4ed8 !important;
+        border-color: #1d4ed8 !important;
+    }
+</style>
+</head>
+<body>
+
+<header class="admin-topbar">
+        <a th:href="@{/admin/thong-ke}" class="admin-topbar-brand">TRANG QUẢN TRỊ ADMIN</a>
+        <nav class="admin-topbar-nav">
+            <a th:href="@{/admin/thong-ke}" class="admin-topbar-link">Dashboard</a>
+            <span class="admin-topbar-sep">|</span>
+            <a th:href="@{/admin/san-pham}" class="admin-topbar-link">Sản Phẩm</a>
+            <span class="admin-topbar-sep">|</span>
+            <a th:href="@{/admin/danh-muc}" class="admin-topbar-link">Danh Mục</a>
+            <span class="admin-topbar-sep">|</span>
+            <a th:href="@{/admin/don-hang}" class="admin-topbar-link active">Đơn Hàng</a>
+            <span class="admin-topbar-sep">|</span>
+            <a th:href="@{/admin/tai-khoan}" class="admin-topbar-link">Tài Khoản</a>
+            <span class="admin-topbar-sep">|</span>
+            <a th:href="@{/admin/ho-tro}" class="admin-topbar-link">Hỗ Trợ BH</a>
+            <a th:href="@{/}" class="admin-topbar-home">Về Trang Chủ</a>
+        </nav>
+    </header>
+
+
+<div class="container" style="max-width: 1200px;">
+    <div class="card">
+        <h2 style="font-size: var(--font-xl); font-weight: 700; margin-bottom: 20px;">DANH SÁCH ĐƠN HÀNG</h2>
+
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <table th:if="${danhSachDonHang != null && !danhSachDonHang.isEmpty()}">
+            <thead>
+                <tr>
+                    <th>Mã Đơn</th>
+                    <th>Khách Hàng</th>
+                    <th>Số Điện Thoại</th>
+                    <th>Ngày Đặt</th>
+                    <th>Tổng Tiền</th>
+                    <th>Trạng Thái</th>
+                    <th>Thao Tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="dh : ${danhSachDonHang}">
+                    <td th:text="${dh.maDonHang}"></td>
+                    <td th:text="${dh.taiKhoan != null ? dh.taiKhoan.hoTen : 'Khách vãng lai'}" style="font-weight: 600;"></td>
+                    <td th:text="${dh.soDienThoaiNhan}"></td>
+                    <td th:text="${#temporals.format(dh.ngayDat, 'dd/MM/yyyy HH:mm')}"></td>
+                    <td th:text="${#numbers.formatDecimal(dh.tongTien, 0, 'POINT', 0, 'POINT')} + ' VNĐ'" style="color: var(--danger); font-weight: 700;"></td>
+                    <td>
+                        <span th:if="${dh.trangThai == 'CHO_XU_LY'}" class="badge badge-cho">Chờ xử lý</span>
+                        <span th:if="${dh.trangThai == 'DANG_GIAO'}" class="badge badge-giao">Đang giao hàng</span>
+                        <span th:if="${dh.trangThai == 'DA_GIAO'}" class="badge badge-da-giao">Đã giao thành công</span>
+                        <span th:if="${dh.trangThai == 'DA_HUY'}" class="badge badge-huy">Đã hủy đơn</span>
+                    </td>
+                    <td>
+                        <form th:action="@{/admin/don-hang/cap-nhat-trang-thai}" method="post" style="display: flex; gap: 8px; align-items: center;">
+                            <input type="hidden" name="maDonHang" th:value="${dh.maDonHang}" />
+                            <select name="trangThaiMoi" style="padding: 6px 10px; font-size: var(--font-sm); width: 140px;">
+                                <option value="CHO_XU_LY" th:selected="${dh.trangThai == 'CHO_XU_LY'}">Chờ xử lý</option>
+                                <option value="DANG_GIAO" th:selected="${dh.trangThai == 'DANG_GIAO'}">Đang giao</option>
+                                <option value="DA_GIAO" th:selected="${dh.trangThai == 'DA_GIAO'}">Đã giao</option>
+                                <option value="DA_HUY" th:selected="${dh.trangThai == 'DA_HUY'}">Hủy đơn</option>
+                            </select>
+                            <button type="submit" class="btn btn-primary" style="padding: 6px 12px; font-size: var(--font-sm);">Lưu</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div th:if="${danhSachDonHang == null || danhSachDonHang.isEmpty()}" style="text-align: center; color: var(--text-muted); padding: 30px;">
+            Chưa có đơn hàng nào trong hệ thống.
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

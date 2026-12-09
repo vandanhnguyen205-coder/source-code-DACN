@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${isEdit ? 'Sửa Danh Mục' : 'Thêm Danh Mục Mới'}">Form Danh Mục</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; margin: 0; padding: 0; }
+        header { background-color: #212529; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        header a { color: #ffc107; text-decoration: none; font-weight: bold; }
+        .container { max-width: 600px; margin: 30px auto; padding: 25px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #495057; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ced4da; border-radius: 4px; box-sizing: border-box; }
+        .btn-submit { background-color: #0d6efd; color: white; padding: 12px 20px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; width: 100%; font-size: 16px; }
+        .btn-submit:hover { background-color: #0b5ed7; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>TRANG QUẢN TRỊ ADMIN</h2>
+    <a th:href="@{/admin/danh-muc}"> Quay lại Danh Sách Danh Mục</a>
+</header>
+
+<div class="container">
+    <h3 th:text="${isEdit ? 'CHỈNH SỬA DANH MỤC' : 'THÊM DANH MỤC MỚI'}"></h3>
+
+    <form th:action="@{/admin/danh-muc/luu}" th:object="${danhMuc}" method="post">
+        
+        <div class="form-group">
+            <label>Mã Danh Mục (*):</label>
+            <input type="text" th:field="*{maDanhMuc}" th:readonly="${isEdit}" required placeholder="VD: DM_QUAN" />
+        </div>
+
+        <div class="form-group">
+            <label>Tên Danh Mục (*):</label>
+            <input type="text" th:field="*{tenDanhMuc}" required placeholder="VD: Quạt & Thiết Bị Làm Mát" />
+        </div>
+
+        <div class="form-group">
+            <label>Mô Tả:</label>
+            <textarea th:field="*{moTa}" rows="3" placeholder="Nhập mô tả danh mục..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit" th:text="${isEdit ? 'Cập Nhật Danh Mục' : 'Tạo Danh Mục Mới'}"></button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng Nhập - Shop Gia Dụng</title>
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #f8fafc; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; color: #0f172a; }
+        .auth-card { background: white; padding: 30px 40px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        .auth-card h2 { text-align: center; color: #2563eb; margin-bottom: 25px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; margin-bottom: 6px; font-weight: 600; color: #495057; }
+        .form-group input { width: 100%; padding: 10px; border: 1px solid #ced4da; border-radius: 5px; box-sizing: border-box; }
+        .btn-submit { width: 100%; padding: 12px; background-color: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .btn-submit:hover { background-color: #1d4ed8; }
+        .alert-error { background-color: #f8d7da; color: #842029; padding: 10px; border-radius: 5px; margin-bottom: 15px; font-size: 14px; text-align: center; }
+        .alert-success { background-color: #d1e7dd; color: #0f5132; padding: 10px; border-radius: 5px; margin-bottom: 15px; font-size: 14px; text-align: center; }
+        .auth-footer { text-align: center; margin-top: 20px; font-size: 14px; }
+        .auth-footer a { color: #2563eb; text-decoration: none; font-weight: bold; }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/client-theme.css}" />
+</head>
+<body>
+
+<div class="auth-card">
+    <h2>ĐĂNG NHẬP</h2>
+
+    <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+    <div th:if="${messageSuccess}" class="alert-success" th:text="${messageSuccess}"></div>
+
+    <form th:action="@{/dang-nhap}" method="post">
+        <input th:if="${redirectUrl != null}" type="hidden" name="redirect" th:value="${redirectUrl}" />
+        <div class="form-group">
+            <label>Tên đăng nhập:</label>
+            <input type="text" name="tenDangNhap" th:value="${tenDangNhap}" required placeholder="Nhập tên đăng nhập..." />
+        </div>
+
+        <div class="form-group">
+            <label>Mật khẩu:</label>
+            <input type="password" name="matKhau" required placeholder="Nhập mật khẩu..." />
+        </div>
+
+        <button type="submit" class="btn-submit">Đăng Nhập</button>
+    </form>
+
+    <div class="auth-footer">
+        Chưa có tài khoản? <a th:href="@{/dang-ky}">Đăng ký ngay</a> | <a th:href="@{/}">Trang chủ</a>
+    </div>
+</div>
+
+</body>
+</html>

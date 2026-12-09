@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm Danh Mục Mới</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+
+<header>
+    <a th:href="@{/admin/danh-muc}" class="logo">QUẢN LÝ DANH MỤC</a>
+    <div class="header-nav">
+        <a th:href="@{/admin/danh-muc}">Quay lại Danh Sách</a>
+    </div>
+</header>
+
+<div class="container" style="max-width: 600px;">
+    <div class="card">
+        <h2 style="font-size: var(--font-xl); font-weight: 700; margin-bottom: 24px; text-align: center;">THÊM DANH MỤC MỚI</h2>
+
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <form th:action="@{/admin/danh-muc/them}" method="post">
+            <div class="form-group">
+                <label>Mã Danh Mục (*):</label>
+                <input type="text" name="maDanhMuc" required placeholder="VD: DM001..." />
+            </div>
+
+            <div class="form-group">
+                <label>Tên Danh Mục (*):</label>
+                <input type="text" name="tenDanhMuc" required placeholder="VD: Thiết bị nhà bếp..." />
+            </div>
+
+            <div class="form-group">
+                <label>Mô Tả Danh Mục:</label>
+                <textarea name="moTa" rows="3" placeholder="Nhập mô tả chi tiết..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" style="padding: 12px; font-size: var(--font-md);">Lưu Danh Mục</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

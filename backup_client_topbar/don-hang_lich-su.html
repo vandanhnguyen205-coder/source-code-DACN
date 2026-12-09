@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lịch Sử Đơn Hàng</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link rel="stylesheet" th:href="@{/css/client-theme.css}" />
+</head>
+<body>
+
+<header>
+    <a th:href="@{/}" class="logo">Shop Gia Dụng</a>
+    <a th:href="@{/}">Trang chủ</a>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h3 style="font-size: var(--font-xl); margin-bottom: 20px;">LỊCH SỬ ĐƠN HÀNG CỦA BẠN</h3>
+
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+        <div th:if="${danhSachDonHang.isEmpty()}" style="text-align: center; padding: 40px; color: var(--text-muted);">
+            Bạn chưa có đơn hàng nào!
+        </div>
+
+        <table th:if="${!danhSachDonHang.isEmpty()}">
+            <thead>
+                <tr>
+                    <th>Mã Đơn</th>
+                    <th>Ngày Đặt</th>
+                    <th>Tổng Tiền</th>
+                    <th>Trạng Thái</th>
+                    <th>Thao Tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="dh : ${danhSachDonHang}">
+                    <td th:text="${dh.maDonHang}" style="font-weight: 600;"></td>
+                    <td th:text="${#temporals.format(dh.ngayDat, 'dd/MM/yyyy HH:mm')}"></td>
+                    <td th:text="${#numbers.formatDecimal(dh.tongTien + dh.phuPhiGiaoHang, 0, 'POINT', 0, 'POINT')} + ' VNĐ'" style="color: var(--danger); font-weight: 700;"></td>
+                    <td>
+                        <span th:if="${dh.trangThai == 'CHO_XU_LY'}" class="badge badge-cho">Chờ xử lý</span>
+                        <span th:if="${dh.trangThai == 'DANG_GIAO'}" class="badge badge-giao">Đang giao</span>
+                        <span th:if="${dh.trangThai == 'DA_GIAO'}" class="badge badge-da-giao">Đã giao</span>
+                        <span th:if="${dh.trangThai == 'DA_HUY'}" class="badge badge-huy">Đã hủy</span>
+                    </td>
+                    <td>
+                        <a th:href="@{'/don-hang/' + ${dh.maDonHang}}" class="btn btn-secondary" style="padding: 6px 12px; font-size: var(--font-sm);">Xem Chi Tiết</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

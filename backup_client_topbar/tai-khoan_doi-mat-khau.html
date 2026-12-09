@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đổi Mật Khẩu</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link rel="stylesheet" th:href="@{/css/client-theme.css}" />
+</head>
+<body>
+
+<header>
+    <a th:href="@{/}" class="logo">Shop Gia Dụng</a>
+    <div class="header-nav">
+        <a th:href="@{/tai-khoan/ho-so}">Quay lại Hồ Sơ</a>
+    </div>
+</header>
+
+<div class="container" style="max-width: 500px;">
+    <div class="card">
+        <h2 style="font-size: var(--font-xl); font-weight: 700; margin-bottom: 24px; text-align: center; color: var(--text-main);">ĐỔI MẬT KHẨU</h2>
+
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+        <form th:action="@{/tai-khoan/doi-mat-khau}" method="post">
+            <div class="form-group">
+                <label>Mật Khẩu Hiện Tại (*):</label>
+                <input type="password" name="matKhauCu" required placeholder="Nhập mật khẩu hiện tại..." />
+            </div>
+
+            <div class="form-group">
+                <label>Mật Khẩu Mới (*):</label>
+                <input type="password" name="matKhauMoi" required placeholder="Nhập mật khẩu mới..." />
+            </div>
+
+            <div class="form-group">
+                <label>Xác Nhận Mật Khẩu Mới (*):</label>
+                <input type="password" name="xacNhanMatKhau" required placeholder="Nhập lại mật khẩu mới..." />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" style="padding: 12px; font-size: var(--font-md);">Xác Nhận Đổi Mật Khẩu</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Đơn Hàng - Admin</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; margin: 0; padding: 0; }
+        header { background-color: #212529; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        header a { color: #ffc107; text-decoration: none; font-weight: bold; }
+        .container { max-width: 1100px; margin: 30px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #dee2e6; padding: 12px; text-align: center; font-size: 14px; }
+        th { background-color: #f1f3f5; }
+        .badge { padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 12px; }
+        .badge-cho { background-color: #fff3cd; color: #664d03; }
+        .badge-giao { background-color: #cff4fc; color: #055160; }
+        .badge-da-giao { background-color: #d1e7dd; color: #0f5132; }
+        .badge-huy { background-color: #f8d7da; color: #842029; }
+        .btn-view { background-color: #0d6efd; color: white; padding: 5px 10px; border-radius: 4px; text-decoration: none; font-size: 12px; font-weight: bold; }
+        .alert-success { background-color: #d1e7dd; color: #0f5132; padding: 12px 16px; border-radius: 6px; margin-bottom: 15px; font-weight: 600; }
+        .alert-error { background-color: #f8d7da; color: #842029; padding: 12px 16px; border-radius: 6px; margin-bottom: 15px; font-weight: 600; }
+    </style>
+</head>
+<body>
+<header>
+    <h2>QUẢN LÝ ĐƠN HÀNG</h2>
+    <div>
+        <a th:href="@{/admin}">Dashboard</a> | 
+        <a th:href="@{/admin/san-pham}">Quản lý sản phẩm</a> | 
+        <a th:href="@{/admin/danh-muc}">Quản lý danh mục</a> | 
+        <a th:href="@{/}">Về Trang Chủ</a>
+    </div>
+</header>
+<div class="container">
+    <div th:if="${successMessage}" class="alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert-error" th:text="${errorMessage}"></div>
+    <h3>Danh Sách Đơn Hàng Khách Hàng</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Mã Đơn</th>
+                <th>Khách Hàng</th>
+                <th>SĐT</th>
+                <th>Ngày Đặt</th>
+                <th>Tổng Tiền</th>
+                <th>Trạng Thái</th>
+                <th>Thao Tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="dh : ${danhSachDonHang}">
+                <td th:text="${dh.maDonHang}" style="font-weight: bold;"></td>
+                <td th:text="${dh.khachHang?.hoTen}"></td>
+                <td th:text="${dh.khachHang?.soDienThoai}"></td>
+                <td th:text="${#temporals.format(dh.ngayDat, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${#numbers.formatDecimal((dh.tongTien ?: 0) + (dh.phuPhiGiaoHang ?: 0) + (dh.phuPhiLapDat ?: 0), 0, 'POINT', 0, 'POINT')} + ' VNĐ'" style="color: #dc3545; font-weight: bold;"></td>
+                <td>
+                    <span th:if="${dh.trangThai == 'CHO_XU_LY'}" class="badge badge-cho">Chờ xử lý</span>
+                    <span th:if="${dh.trangThai == 'DANG_GIAO'}" class="badge badge-giao">Đang giao</span>
+                    <span th:if="${dh.trangThai == 'DA_GIAO'}" class="badge badge-da-giao">Đã giao</span>
+                    <span th:if="${dh.trangThai == 'DA_HUY'}" class="badge badge-huy">Đã hủy</span>
+                </td>
+                <td>
+                    <a th:href="@{'/admin/don-hang/' + ${dh.maDonHang}}" class="btn-view">Xem & Xử Lý</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

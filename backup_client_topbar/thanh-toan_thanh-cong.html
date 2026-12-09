@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đặt Hàng Thành Công</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link rel="stylesheet" th:href="@{/css/client-theme.css}" />
+</head>
+<body style="display: flex; align-items: center; justify-content: center; min-height: 100vh;">
+
+<div class="card" style="max-width: 500px; text-align: center; padding: 40px;">
+    <h1 style="color: var(--success); font-size: var(--font-2xl); margin-bottom: 12px;">ĐẶT HÀNG THÀNH CÔNG!</h1>
+    <p style="color: var(--text-muted); margin-bottom: 20px;">Cảm ơn bạn đã mua hàng tại Shop Gia Dụng.</p>
+    
+    <div style="background: #f8fafc; border: 1px solid var(--border-color); padding: 16px; border-radius: 10px; margin-bottom: 24px; text-align: left; font-size: var(--font-base);">
+        <p>Mã đơn hàng: <b style="color: var(--primary);" th:text="${donHang.maDonHang}"></b></p>
+        <p style="margin-top: 6px;">Tổng tiền: <b style="color: var(--danger);" th:text="${#numbers.formatDecimal(donHang.tongTien + donHang.phuPhiGiaoHang, 0, 'POINT', 0, 'POINT')} + ' VNĐ'"></b></p>
+        <p style="margin-top: 6px;">Địa chỉ giao: <span th:text="${donHang.diaChiGiaoHang}"></span></p>
+    </div>
+
+    <a th:href="@{/don-hang}" class="btn btn-primary btn-full" style="margin-bottom: 10px;">Xem Đơn Hàng</a>
+    <a th:href="@{/}" class="btn btn-secondary btn-full">Tiếp Tục Mua Sắm</a>
+</div>
+
+</body>
+</html>
